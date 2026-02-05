@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tejiendo Rutas - Plataforma de ecoturismo comunitario en Bolivia. Conecta con guías locales para experiencias auténticas y genera impacto real en comunidades.">
+    <title>Tejiendo Rutas | Ecoturismo Comunitario en Bolivia</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'tierra': {
+                            50: '#faf8f5',
+                            100: '#f5f0e8',
+                            200: '#e8dcc8',
+                            300: '#d4b89e',
+                            400: '#c49774',
+                            500: '#a87552',
+                            600: '#8b5e3f',
+                            700: '#6d4730',
+                        },
+                        'terracota': {
+                            400: '#d97856',
+                            500: '#c5603f',
+                            600: '#a84d2f',
+                        },
+                        'bosque': {
+                            600: '#2d5f3f',
+                            700: '#1e4229',
+                            800: '#163320',
+                        },
+                        'tejido-rojo': '#d84545',
+                        'tejido-azul': '#2563ab',
+                        'tejido-verde': '#15803d',
+                        'tejido-amarillo': '#eab308',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'display': ['Playfair Display', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos adicionales personalizados */
+        .hero-pattern {
+            background-image: 
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.4)),
+                url('https://images.unsplash.com/photo-1589802829985-817e51171b92?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-border {
+            border-image: linear-gradient(to right, #d84545, #2563ab, #15803d, #eab308) 1;
+        }
+        
+        /* Animación suave para elementos al hacer scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mejora del gráfico circular */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased bg-tierra-50 smooth-scroll">
+    
+    <!-- Navegación Fija -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-sm shadow-md z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#hero" class="flex items-center space-x-2">
+                        <svg class="w-10 h-10 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18.5c-4.5-1.08-7.5-5.1-7.5-9.5V8.3l7.5-3.75 7.5 3.75V11c0 4.4-3 8.42-7.5 9.5z"/>
+                            <path d="M8 11l2 2 4-4"/>
+                        </svg>
+                        <span class="font-display text-2xl font-bold text-bosque-800">Tejiendo Rutas</span>
+                    </a>
+                </div>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#proposito" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium">Quiénes Somos</a>
+                    <a href="#como-funciona" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium">Cómo Funciona</a>
+                    <a href="#experiencias" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium">Experiencias</a>
+                    <a href="#impacto" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium">Impacto</a>
+                    <a href="#reservar" class="bg-bosque-700 text-white px-6 py-2.5 rounded-full hover:bg-bosque-800 transition-all shadow-md hover:shadow-lg font-medium">Reservar</a>
+                </div>
+                
+                <!-- Menú Mobile Toggle -->
+                <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Menú Mobile -->
+            <div class="hidden md:hidden pb-4" id="mobile-menu">
+                <div class="flex flex-col space-y-3">
+                    <a href="#proposito" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium py-2">Quiénes Somos</a>
+                    <a href="#como-funciona" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium py-2">Cómo Funciona</a>
+                    <a href="#experiencias" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium py-2">Experiencias</a>
+                    <a href="#impacto" class="text-gray-700 hover:text-bosque-700 transition-colors font-medium py-2">Impacto</a>
+                    <a href="#reservar" class="bg-bosque-700 text-white px-6 py-2.5 rounded-full hover:bg-bosque-800 transition-all text-center font-medium">Reservar</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-pattern min-h-screen flex items-center justify-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center relative z-10">
+            <div class="fade-in">
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                    Tejiendo Rutas
+                </h1>
+                <div class="w-24 h-1 bg-gradient-to-r from-tejido-rojo via-tejido-azul to-tejido-verde mx-auto mb-8"></div>
+                <h2 class="text-xl sm:text-2xl lg:text-3xl text-tierra-100 font-light mb-8 max-w-4xl mx-auto leading-relaxed">
+                    Conecta con la Bolivia auténtica: ecoturismo comunitario responsable que genera impacto real en comunidades quechuas, aymaras y de la Chiquitanía
+                </h2>
+                <p class="text-lg sm:text-xl text-tierra-200 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    Vive experiencias seguras y auténticas en Potosí, Cochabamba, Chuquisaca, La Paz y Santa Cruz. Tus viajes financian directamente a guías locales y proyectos ambientales/sociales.
+                </p>
+                <a href="#reservar" class="inline-block bg-white text-bosque-800 px-10 py-4 rounded-full text-lg font-semibold hover:bg-tierra-100 transition-all shadow-2xl hover:shadow-xl transform hover:scale-105">
+                    Únete a la experiencia
+                    <svg class="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Indicador de scroll -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS / PROPÓSITO -->
+    <section id="proposito" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="fade-in">
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-bosque-800 mb-6">
+                        Tejiendo conexiones sostenibles
+                    </h2>
+                    <div class="w-20 h-1 bg-gradient-to-r from-tejido-rojo to-tejido-azul mb-6"></div>
+                    <div class="prose prose-lg text-gray-700 space-y-4">
+                        <p class="leading-relaxed">
+                            <strong>Tejiendo Rutas</strong> es una plataforma ecoturística digital que conecta a viajeros conscientes con guías locales independientes de comunidades bolivianas.
+                        </p>
+                        <p class="leading-relaxed">
+                            Ofrecemos <strong>experiencias auténticas de ecoturismo y turismo comunitario</strong> que generan ingresos directos para las familias locales, promueven prácticas responsables y preservan las tradiciones ancestrales.
+                        </p>
+                        <p class="leading-relaxed">
+                            Lo más importante: <strong>destinamos un porcentaje fijo de cada experiencia a proyectos ambientales y sociales locales</strong>, elegidos por ti y ejecutados por ONGs aliadas de confianza.
+                        </p>
+                        <div class="bg-tierra-100 border-l-4 border-bosque-700 p-6 mt-6 rounded-r-lg">
+                            <p class="font-semibold text-bosque-800 text-lg">
+                                💚 Impacto social y ambiental real en cada viaje
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="fade-in">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Interpretando_Musica_de_Pujllay_en_tarabuco.jpg/960px-Interpretando_Musica_de_Pujllay_en_tarabuco.jpg"
+                     
+                         alt="Comunidad indígena boliviana tejiendo artesanías tradicionales" 
+                         class="rounded-2xl shadow-2xl w-full h-auto object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA - GRÁFICO DE DISTRIBUCIÓN -->
+    <section id="como-funciona" class="py-20 bg-gradient-to-br from-tierra-100 to-tierra-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-bosque-800 mb-4">
+                    Tu viaje genera cambio real
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tejido-verde to-tejido-amarillo mx-auto mb-6"></div>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+                    Transparencia total: cada peso que inviertes se distribuye de forma justa
+                </p>
+            </div>
+
+            <!-- Gráfico de Distribución -->
+            <div class="max-w-5xl mx-auto fade-in">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Gráfico Visual (Barras horizontales) -->
+                    <div class="space-y-6">
+                        <!-- Comunidad -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-bosque-800 flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-tejido-verde" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                    </svg>
+                                    Comunidad y Proyectos Locales
+                                </span>
+                                <span class="font-bold text-tejido-verde">50-60%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-6 overflow-hidden">
+                                <div class="bg-gradient-to-r from-tejido-verde to-green-600 h-6 rounded-full" style="width: 55%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Guías -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-bosque-800 flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-tejido-azul" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                    Guías Locales
+                                </span>
+                                <span class="font-bold text-tejido-azul">20-25%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-6 overflow-hidden">
+                                <div class="bg-gradient-to-r from-tejido-azul to-blue-600 h-6 rounded-full" style="width: 23%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Fondo Ambiental -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-bosque-800 flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-tejido-amarillo" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 2.5L17 10v8h-2v-5h-6v5H7v-8l5-4.5z"/>
+                                    </svg>
+                                    Fondo Ambiental y Social
+                                </span>
+                                <span class="font-bold text-tejido-amarillo">10-15%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-6 overflow-hidden">
+                                <div class="bg-gradient-to-r from-tejido-amarillo to-yellow-600 h-6 rounded-full" style="width: 13%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Plataforma -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-bosque-800 flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-terracota-500" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                                    </svg>
+                                    Plataforma (operación y crecimiento)
+                                </span>
+                                <span class="font-bold text-terracota-500">10-15%</span>
+                            </div>
+                            <div class="w-full bg-gray-300 rounded-full h-6 overflow-hidden">
+                                <div class="bg-gradient-to-r from-terracota-500 to-terracota-600 h-6 rounded-full" style="width: 12%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Explicación -->
+                    <div class="bg-white p-8 rounded-2xl shadow-xl">
+                        <h3 class="font-display text-2xl font-bold text-bosque-800 mb-6">
+                            ¿Cómo funciona?
+                        </h3>
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-tejido-verde mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                <span><strong class="text-bosque-800">Más de la mitad</strong> de tu pago va directamente a las comunidades locales y financia proyectos que ellas priorizan.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-tejido-azul mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                <span>Los <strong class="text-bosque-800">guías locales certificados</strong> reciben compensación justa por compartir su cultura y conocimiento.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-tejido-amarillo mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                <span><strong class="text-bosque-800">Tú eliges</strong> el proyecto ambiental o social que quieres apoyar: reforestación, educación, salud comunitaria, y más.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="w-6 h-6 text-terracota-500 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                <span>Una pequeña parte mantiene la plataforma funcionando para seguir <strong class="text-bosque-800">conectando viajeros con comunidades</strong>.</span>
+                            </li>
+                        </ul>
+                        <div class="mt-6 p-4 bg-bosque-700 text-white rounded-lg">
+                            <p class="text-sm font-medium">
+                                ✨ Transparencia garantizada: Recibirás un reporte detallado del impacto de tu viaje
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIAS Y PAQUETES -->
+    <section id="experiencias" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-bosque-800 mb-4">
+                    Experiencias auténticas que conectan
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tejido-rojo to-tejido-verde mx-auto mb-6"></div>
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">
+                    Vive Bolivia desde adentro, con comunidades reales y tradiciones vivas
+                </p>
+            </div>
+
+            <!-- Tipos de Tours -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <!-- Tour 1 Día -->
+                <div class="fade-in bg-tierra-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/39/W._Tiahuanacu.jpg" 
+                         alt="Caminata guiada por paisaje andino" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-2xl font-bold text-bosque-800">Tours de 1 Día</h3>
+                            <span class="bg-tejido-verde text-white px-3 py-1 rounded-full text-sm font-semibold">Popular</span>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Inmersión cultural profunda: caminatas guiadas por paisajes ancestrales, talleres de tejido tradicional, cocina con familias locales y ceremonias auténticas.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 mb-4">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Guía local certificado
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Almuerzo comunitario
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Transporte local incluido
+                            </li>
+                        </ul>
+                        <div class="border-t pt-4">
+                            <p class="text-gray-800 font-semibold">Desde:</p>
+                            <p class="text-sm text-gray-600 italic">Contacta para cotización personalizada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 2-3 Días -->
+                <div class="fade-in bg-tierra-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <img src="https://images.unsplash.com/photo-1708432555779-f3393fd888c6?w=600&q=80" 
+                         alt="Hospedaje comunitario en casa tradicional boliviana" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-2xl font-bold text-bosque-800">Paquetes 2-3 Días</h3>
+                            <span class="bg-tejido-azul text-white px-3 py-1 rounded-full text-sm font-semibold">Recomendado</span>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Vive con familias locales en casas tradicionales. Incluye hospedaje comunitario básico, todas las comidas caseras, guías experimentados y actividades auténticas.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 mb-4">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Hospedaje en casas de familia
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Todas las comidas tradicionales
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Actividades culturales diarias
+                            </li>
+                        </ul>
+                        <div class="border-t pt-4">
+                            <p class="text-gray-800 font-semibold">Desde:</p>
+                            <p class="text-sm text-gray-600 italic">Contacta para cotización personalizada</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour 4-7 Días -->
+                <div class="fade-in bg-tierra-50 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-2">
+                    <img src="https://images.unsplash.com/photo-1690484814011-67ecd7f31dd7?w=600&q=80" 
+                         alt="Expedición profunda en selva amazónica boliviana" 
+                         class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display text-2xl font-bold text-bosque-800">Paquetes 4-7 Días</h3>
+                            <span class="bg-tejido-rojo text-white px-3 py-1 rounded-full text-sm font-semibold">Aventura</span>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Rutas profundas en regiones andinas o amazónicas. Hospedaje en ecolodges y casas comunitarias, inmersión total en la cultura local y naturaleza prístina.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-600 mb-4">
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Ecolodges y hospedaje comunitario
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Expediciones guiadas profundas
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-4 h-4 mr-2 text-bosque-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                                </svg>
+                                Experiencias exclusivas de inmersión
+                            </li>
+                        </ul>
+                        <div class="border-t pt-4">
+                            <p class="text-gray-800 font-semibold">Desde:</p>
+                            <p class="text-sm text-gray-600 italic">Contacta para cotización personalizada</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Galería de Imágenes -->
+            <div class="fade-in">
+                <h3 class="font-display text-3xl font-bold text-bosque-800 text-center mb-8">Nuestras regiones</h3>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1529801877115-8a69a227fcc0?w=800&q=80" 
+                             alt="Comunidad quechua en los Andes" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">Potosí - Andes</p>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1757787711982-0ba9b360d864?w=500&q=80"
+                             alt="Tejidos tradicionales aymaras" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">La Paz - Altiplano</p>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/La_Muela_del_Diablo.jpg/960px-La_Muela_del_Diablo.jpg" 
+                             alt="Selva amazónica de la Chiquitanía" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">Santa Cruz - Chiquitanía</p>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Tarata_vista_superior.jpg/960px-Tarata_vista_superior.jpg" 
+                             alt="Valles de Cochabamba" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">Cochabamba - Valles</p>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Ciudad_de_Sucre_desde_el_Parque_Sim%C3%B3n_Bol%C3%ADvar.jpg/960px-Ciudad_de_Sucre_desde_el_Parque_Sim%C3%B3n_Bol%C3%ADvar.jpg" 
+                             alt="Patrimonio colonial de Chuquisaca" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">Chuquisaca - Colonial</p>
+                        </div>
+                    </div>
+                    <div class="relative overflow-hidden rounded-xl shadow-lg group">
+                        <img src="https://images.unsplash.com/photo-1682687220199-d0124f48f95b?w=500&q=80" 
+                             alt="Naturaleza prístina boliviana" 
+                             class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-4">
+                            <p class="text-white font-semibold text-lg">Múltiples destinos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS PARA LA COMUNIDAD -->
+    <section id="impacto" class="py-20 bg-bosque-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="font-display text-4xl sm:text-5xl font-bold mb-4">
+                    Impacto que se siente
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tejido-amarillo to-tejido-rojo mx-auto mb-6"></div>
+                <p class="text-xl text-tierra-100 max-w-3xl mx-auto">
+                    Cada viaje transforma vidas y preserva culturas milenarias
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Beneficio 1 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-tejido-verde rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Ingresos directos y justos</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Las familias y guías locales reciben compensación justa sin intermediarios, mejorando su calidad de vida y permitiendo que continúen viviendo en sus comunidades.
+                    </p>
+                </div>
+
+                <!-- Beneficio 2 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-tejido-rojo rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Preservación cultural viva</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Fortalecemos las tradiciones quechuas, aymaras y chiquitanas al crear valor económico en su transmisión, incentivando que las nuevas generaciones las mantengan vivas.
+                    </p>
+                </div>
+
+                <!-- Beneficio 3 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-tejido-amarillo rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2c-4.2 0-8 .5-8 4 0 2.5 1.5 3 1.5 3S7 10 7 12s-1.5 2-1.5 2-1.5.5-1.5 3c0 3.5 3.8 4 8 4s8-.5 8-4c0-2.5-1.5-3-1.5-3S20 14 20 12s-1.5-2-1.5-2-1.5-.5-1.5-3c0-3.5-3.8-4-8-4zm0 2c3.7 0 6 .4 6 2 0 1.5-1.5 2-1.5 2s-1.5 1-1.5 2 0 2 0 2 1.5.5 1.5 2c0 1.6-2.3 2-6 2s-6-.4-6-2c0-1.5 1.5-2 1.5-2s1.5-1 1.5-2 0-2 0-2-1.5-.5-1.5-2c0-1.6 2.3-2 6-2z"/>
+                            <path d="M12 6c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1zm0 10c-.55 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Proyectos ambientales y sociales</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Financiamiento directo para reforestación, conservación de especies nativas, mejoras en educación y salud comunitaria. Tú eliges el proyecto; ONGs aliadas lo ejecutan.
+                    </p>
+                </div>
+
+                <!-- Beneficio 4 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-tejido-azul rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Turismo verdaderamente responsable</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Grupos pequeños, bajo impacto ambiental, respeto profundo por las comunidades y sus territorios. Protegemos la biodiversidad única de Bolivia mientras compartes su belleza.
+                    </p>
+                </div>
+
+                <!-- Beneficio 5 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-tejido-verde rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 6h-2.18c.11-.31.18-.65.18-1a2.996 2.996 0 0 0-5.5-1.65l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Empleo digno y empoderamiento</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Creamos oportunidades laborales dignas que permiten a las comunidades prosperar sin abandonar sus tierras, empoderando especialmente a mujeres y jóvenes locales.
+                    </p>
+                </div>
+
+                <!-- Beneficio 6 -->
+                <div class="fade-in bg-white/10 backdrop-blur-sm p-8 rounded-2xl hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-terracota-500 rounded-full flex items-center justify-center mb-6">
+                        <svg class="w-10 h-10 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold mb-4">Transparencia y rendición de cuentas</h3>
+                    <p class="text-tierra-100 leading-relaxed">
+                        Recibirás reportes detallados del impacto de tu viaje: cuánto llegó a la comunidad, qué proyecto se financió y los resultados concretos logrados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO RESERVAR / FORMULARIO -->
+    <section id="reservar" class="py-20 bg-gradient-to-br from-tierra-100 to-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-bosque-800 mb-4">
+                    Únete a la experiencia
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-tejido-rojo to-tejido-verde mx-auto mb-6"></div>
+                <p class="text-xl text-gray-700 max-w-2xl mx-auto">
+                    Cuéntanos sobre tu viaje ideal y te conectaremos con la comunidad perfecta
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-12 fade-in">
+                <form id="reserva-form" class="space-y-6">
+                    <!-- Nombre -->
+                    <div>
+                        <label for="nombre" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Nombre completo *
+                        </label>
+                        <input type="text" id="nombre" name="nombre" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Email *
+                        </label>
+                        <input type="email" id="email" name="email" required
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                    </div>
+
+                    <!-- Teléfono/WhatsApp -->
+                    <div>
+                        <label for="telefono" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Teléfono / WhatsApp *
+                        </label>
+                        <input type="tel" id="telefono" name="telefono" required
+                               placeholder="+591 ..."
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                    </div>
+
+                    <!-- Grid para Personas y Fechas -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Número de personas -->
+                        <div>
+                            <label for="personas" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Número de personas *
+                            </label>
+                            <input type="number" id="personas" name="personas" min="1" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                        </div>
+
+                        <!-- Fechas aproximadas -->
+                        <div>
+                            <label for="fechas" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Fechas aproximadas *
+                            </label>
+                            <input type="text" id="fechas" name="fechas" required
+                                   placeholder="Ej: 15-20 marzo 2026"
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+
+                    <!-- Región de interés -->
+                    <div>
+                        <label for="region" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Región o experiencia de interés *
+                        </label>
+                        <select id="region" name="region" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all">
+                            <option value="">Selecciona una opción</option>
+                            <option value="potosi">Potosí - Andes y comunidades quechuas</option>
+                            <option value="cochabamba">Cochabamba - Valles y cultura quechua</option>
+                            <option value="chuquisaca">Chuquisaca - Patrimonio colonial</option>
+                            <option value="lapaz">La Paz - Altiplano aymara</option>
+                            <option value="santacruz">Santa Cruz - Chiquitanía y selva amazónica</option>
+                            <option value="otro">Otro / Necesito asesoría</option>
+                        </select>
+                    </div>
+
+                    <!-- Mensaje -->
+                    <div>
+                        <label for="mensaje" class="block text-sm font-semibold text-gray-700 mb-2">
+                            Cuéntanos más sobre tu viaje ideal
+                        </label>
+                        <textarea id="mensaje" name="mensaje" rows="5"
+                                  placeholder="¿Qué tipo de experiencia buscas? ¿Intereses especiales? ¿Necesidades dietéticas o de accesibilidad?"
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-bosque-700 focus:border-transparent transition-all"></textarea>
+                    </div>
+
+                    <!-- Botón de envío -->
+                    <div class="pt-4">
+                        <button type="submit"
+                                class="w-full bg-bosque-700 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-bosque-800 transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02]">
+                            Enviar consulta y reservar
+                            <svg class="inline-block w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Mensaje de confirmación -->
+                    <div class="bg-bosque-700 text-white p-4 rounded-lg text-center">
+                        <p class="font-medium">
+                            ⚡ Te contactaremos en menos de 24 horas vía WhatsApp o email
+                        </p>
+                    </div>
+                </form>
+
+                <!-- Mensaje de éxito (oculto inicialmente) -->
+                <div id="success-message" class="hidden bg-tejido-verde text-white p-6 rounded-lg text-center mt-6">
+                    <svg class="w-16 h-16 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                    <h3 class="text-2xl font-bold mb-2">¡Solicitud enviada con éxito!</h3>
+                    <p>Nos pondremos en contacto contigo muy pronto para diseñar tu experiencia perfecta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-bosque-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <!-- Logo y descripción -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-10 h-10 text-tejido-amarillo" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18.5c-4.5-1.08-7.5-5.1-7.5-9.5V8.3l7.5-3.75 7.5 3.75V11c0 4.4-3 8.42-7.5 9.5z"/>
+                        </svg>
+                        <span class="font-display text-2xl font-bold">Tejiendo Rutas</span>
+                    </div>
+                    <p class="text-tierra-100 leading-relaxed mb-4">
+                        Tejiendo rutas para un turismo que une, conserva y transforma.
+                    </p>
+                    <p class="text-sm text-tierra-200">
+                        Plataforma de ecoturismo comunitario responsable en Bolivia
+                    </p>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4 text-tejido-amarillo">Enlaces</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#hero" class="text-tierra-100 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#proposito" class="text-tierra-100 hover:text-white transition-colors">Quiénes Somos</a></li>
+                        <li><a href="#como-funciona" class="text-tierra-100 hover:text-white transition-colors">Cómo Funciona</a></li>
+                        <li><a href="#experiencias" class="text-tierra-100 hover:text-white transition-colors">Experiencias</a></li>
+                        <li><a href="#impacto" class="text-tierra-100 hover:text-white transition-colors">Impacto</a></li>
+                        <li><a href="#reservar" class="text-tierra-100 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contacto -->
+                <div>
+                    <h4 class="font-semibold text-lg mb-4 text-tejido-amarillo">Contacto</h4>
+                    <ul class="space-y-3 text-tierra-100">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            <a href="mailto:info@tejiendorutas.com" class="hover:text-white transition-colors">
+                                info@tejiendorutas.com
+                            </a>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5c0-1.38 1.12-2.5 2.5-2.5s2.5 1.12 2.5 2.5v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/>
+                            </svg>
+                            <a href="https://wa.me/59100000000" class="hover:text-white transition-colors">
+                                +591 000 00000 (WhatsApp)
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Redes sociales -->
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frase final y copyright -->
+            <div class="border-t border-white/20 pt-8 text-center">
+                <p class="text-tejido-amarillo font-display text-lg mb-3">
+                    "Tejiendo rutas para un turismo que une, conserva y transforma"
+                </p>
+                <p class="text-tierra-200 text-sm">
+                    Copyright © 2026 Tejiendo Rutas – Turismo Responsable en Bolivia. Todos los derechos reservados.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Menú móvil toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Cerrar menú móvil al hacer click en un enlace
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll suave para todos los enlaces ancla
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80; // Altura del navbar
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animación de elementos al hacer scroll (fade-in)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Manejo del formulario de reserva
+        const reservaForm = document.getElementById('reserva-form');
+        const successMessage = document.getElementById('success-message');
+
+        reservaForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Aquí normalmente enviarías los datos a un servidor
+            // Por ahora solo simularemos el envío
+            
+            // Recopilar datos del formulario
+            const formData = new FormData(reservaForm);
+            const data = Object.fromEntries(formData);
+            
+            console.log('Datos del formulario:', data);
+            
+            // Simular envío exitoso
+            reservaForm.style.display = 'none';
+            successMessage.classList.remove('hidden');
+            
+            // Scroll suave hacia el mensaje de éxito
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Opcional: resetear el formulario después de 5 segundos
+            setTimeout(() => {
+                reservaForm.reset();
+                reservaForm.style.display = 'block';
+                successMessage.classList.add('hidden');
+            }, 10000);
+        });
+
+        // Navbar transparente en hero, sólido al hacer scroll
+        const navbar = document.getElementById('navbar');
+        const heroSection = document.getElementById('hero');
+        
+        window.addEventListener('scroll', () => {
+            const heroHeight = heroSection.offsetHeight;
+            if (window.scrollY > heroHeight - 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+    </script>
+
+</body>
+</html>
